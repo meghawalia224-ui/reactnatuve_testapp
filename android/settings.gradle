@@ -1,0 +1,10 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'FieldLog'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')
+
+// Build the SQLite module with the app's Android plugin instead of its legacy Gradle 3 script.
+def sqlite = project(':react-native-sqlite-storage')
+sqlite.buildFileName = sqlite.projectDir.toPath().relativize(file('sqlite.gradle').toPath()).toString()
